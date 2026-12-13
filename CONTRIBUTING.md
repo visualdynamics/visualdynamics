@@ -1,5 +1,11 @@
 # Contributing
 
+**Active development has moved to [Hertzforge](https://hertzforge.com),
+and this repository is a read-only archive.** Bug reports, feature
+requests and pull requests go to Hertzforge now. The rest of this page
+describes how contributions to Visual Dynamics were handled while it
+was in development.
+
 Thanks for taking a look.
 
 Pull requests are welcome from anyone. Bug fixes, improvements to

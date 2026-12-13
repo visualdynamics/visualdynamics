@@ -49,6 +49,8 @@ watch:
 
 theme:
   name: materialx
+  # the announcement bar: development moved to Hertzforge
+  custom_dir: overrides
   # The application's own mark and palette: docs/assets is written by
   # tools/make_docs_assets.py from `visualdynamics.theme` and
   # `draw_app_icon`, so the site cannot drift away from the app it

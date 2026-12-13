@@ -198,21 +198,18 @@ def test_the_downloads_page_links_every_example_set_the_tool_cuts():
 IDEAS = 'https://github.com/visualdynamics/visualdynamics/discussions/categories/ideas'
 
 
-def test_the_requests_page_sends_people_to_github_to_ask_and_vote():
-    """Requests and votes live in GitHub's Ideas discussions — one
-    upvote per account is what keeps the count honest — and the page is
-    the ranking plus the way there (Brandon, 2026-09-11)."""
+def test_the_requests_page_is_the_record_and_sends_new_requests_to_hertzforge():
+    """The ranking of the Ideas discussions stays as the record, and a new
+    request goes to Hertzforge, where development moved (Brandon,
+    2026-12-13; the page was the way to ask and vote from 2026-09-11)."""
     html = (LAUNCH / 'requests.html').read_text(encoding='utf-8')
-    assert IDEAS in html, 'the button to ask or vote'
+    assert IDEAS in html, 'the record, linked'
+    assert 'New feature requests go to' in html and 'https://hertzforge.com' in html
     assert "fetch('api/requests')" in html, 'the ranking, from the function'
     assert 'ghp_' not in html and 'github_pat_' not in html and \
         'api.github.com' not in html, 'the page carries no token and asks GitHub nothing'
     assert 'could not be loaded just now' in html
-    # the rule is GitHub's — one upvote per account on *each* discussion —
-    # and the first wording read as one vote per person in total
-    # (Brandon, 2026-09-17, asking whether people could have five)
-    assert 'One upvote per account on each request' in html
-    assert 'vote for as many as you like' in html
+    assert 'vote for as many as you like' not in html, 'voting is closed'
     assert 'One upvote per GitHub account,' not in html
     for name in ('index', 'workflows', 'examples', 'downloads', 'about', 'requests'):
         page = (LAUNCH / f'{name}.html').read_text(encoding='utf-8')
@@ -262,3 +259,16 @@ def test_the_example_tiles_wear_pictures_of_what_is_inside():
         seen.append(image)
     assert all(a != b for n, a in enumerate(seen) for b in seen[n + 1:]), \
         'a different thing on each tile'
+
+
+def test_every_launch_page_says_development_moved_to_hertzforge():
+    """A banner on every page above its content (Brandon, 2026-12-13)."""
+    pages = sorted(LAUNCH.glob('*.html'))
+    assert len(pages) >= 9
+    for page in pages:
+        html = page.read_text(encoding='utf-8')
+        assert html.count('class="moved"') == 1, page.name
+        banner = html.split('class="moved"')[1].split('</div>')[0]
+        assert 'href="https://hertzforge.com"' in banner, page.name
+        assert html.index('class="moved"') < html.index('<main'), page.name
+    assert '.moved {' in (LAUNCH / 'site.css').read_text(encoding='utf-8')

@@ -5,6 +5,12 @@
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![python: 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](pyproject.toml)
 
+**Active development has moved to [Hertzforge](https://hertzforge.com).**
+Visual Dynamics keeps working, and its downloads and documentation stay
+at [visualdynamics.org](https://visualdynamics.org), but new features and
+fixes go into Hertzforge. This repository is kept as a read-only
+archive.
+
 A units-aware structural dynamics analysis toolset. It handles
 geometry, test data (time histories, spectra, FRFs, PSDs, SRS), mode
 shapes, finite element models and reports, with unit handling built
@@ -145,23 +151,13 @@ absolute path, so run it again after moving the repository.
 
 ## Contributing
 
-Bug reports are very welcome, and I will try to fix them promptly. Say
-what you did, what happened, and what you expected. A `.vdyn` project
-file or a small script that reproduces the problem makes the fastest
-bug report.
-
-Pull requests are welcome from anyone: bug fixes, improvements and new
-additions alike, with no invitation needed. A pull request that keeps
-the project's rules will be merged; [CONTRIBUTING.md](CONTRIBUTING.md)
-says what they are and where they are written. An issue first is never
-required, though for a large addition a short one can save you time.
-Questions are welcome at
-[contact@visualdynamics.org](mailto:contact@visualdynamics.org).
-
-Help that is not code is welcome too: advice, review, measurements, or
-a bug report that turns out to be a real one. It is thanked on the
-website's [acknowledgments](https://visualdynamics.org/acknowledgments.html)
-page, as thanks rather than authorship.
+This repository is archived, so it takes no new issues or pull
+requests. Bug reports, feature requests and contributions go to
+[Hertzforge](https://hertzforge.com), where development continues.
+[CONTRIBUTING.md](CONTRIBUTING.md) describes how contributions were
+handled while Visual Dynamics was in development, and the people who
+helped are thanked on the
+[acknowledgments](https://visualdynamics.org/acknowledgments.html) page.
 
 ## License
 

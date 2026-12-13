@@ -11,6 +11,11 @@ tests that hold them), before doing real work. The guides under
 `docs/` say what the application does; the docstrings are the API
 reference.
 
+**Active development has moved to Hertzforge
+(https://hertzforge.com), and this repository is a read-only archive.**
+A change meant for the project belongs in Hertzforge. The rules below
+still describe this tree, for anyone working in a copy of it.
+
 ## What this is
 
 A from-scratch, units-aware structural dynamics toolset. Copyright

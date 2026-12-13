@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feature Requests — Visual Dynamics</title>
-<meta name="description" content="The most-wanted features, as voted by users; requests and votes live in the project's GitHub discussions.">
+<meta name="description" content="The feature requests made for Visual Dynamics, ranked by votes; new requests go to Hertzforge.">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Feature Requests — Visual Dynamics">
@@ -42,29 +42,30 @@
     <a href="about.html">About</a>
   </nav>
 </div>
+<div class="moved">
+  Active development of Visual Dynamics has moved to
+  <a href="https://hertzforge.com">Hertzforge</a>. Visual Dynamics
+  keeps working and its downloads stay here, but new features and
+  fixes go into Hertzforge.
+</div>
 <main>
   <header><h1>Feature requests</h1>
-    <p class="tagline">What users want next, ranked by votes.</p></header>
+    <p class="tagline">The requests made for Visual Dynamics, ranked by votes.</p></header>
 
   <p class="lede">
-    Requests and votes are kept in the project's GitHub discussions, in
-    the <em>Ideas</em> category. One upvote per account on each request
-    is allowed, and the list below is ranked by those upvotes.
-  </p>
-  <p>
-    <a class="cta" href="https://github.com/visualdynamics/visualdynamics/discussions/categories/ideas">Request a feature, or vote for one</a>
+    New feature requests go to
+    <a href="https://hertzforge.com">Hertzforge</a>, where development
+    continues. The list below is the record of the requests made for
+    Visual Dynamics in the project's
+    <a href="https://github.com/visualdynamics/visualdynamics/discussions/categories/ideas">GitHub discussions</a>,
+    ranked by upvotes. The repository is archived, so those discussions
+    are read-only.
   </p>
 
   <h2>Most wanted</h2>
   <ol class="requests" id="requests">
     <li class="note" id="requests-note">Loading the current ranking…</li>
   </ol>
-  <p class="note">
-    To vote, open a request and press the up arrow at its top. To ask
-    for something new, start a discussion in <em>Ideas</em>. Both need
-    a GitHub account, which limits each person to one vote on each
-    request. You can vote for as many as you like, and ask for as many.
-  </p>
 </main>
 <footer>
   <a href="mailto:contact@visualdynamics.org">contact@visualdynamics.org</a><br>
@@ -85,8 +86,8 @@
     var items = (data && data.items) || [];
     if (!items.length) {
       say(data && data.open === false
-          ? 'The list could not be loaded just now; the request button above still works.'
-          : 'No requests yet — be the first.');
+          ? 'The list could not be loaded just now; the discussions are linked above.'
+          : 'No requests were made.');
       return;
     }
     note.hidden = true;
@@ -107,7 +108,7 @@
       li.appendChild(votes); li.appendChild(title);
       list.appendChild(li);
     });
-  }).catch(function () { say('The ranking could not be loaded; the discussions themselves are a click away above.'); });
+  }).catch(function () { say('The ranking could not be loaded; the discussions are linked above.'); });
 })();
 </script>
 </body>

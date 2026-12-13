@@ -529,9 +529,9 @@ def test_a_long_list_is_capped_with_what_the_log_holds_more(tmp_path):
         with writer(path) as log:
             model.open_test(log, author='AB', test_kind='Random Vibration',
                             header=HEADER)
-            for run in range(1, 6):
+            for number in range(1, 6):
                 model.append(log, 'run_stop', author='AB', test=1, axis='Z',
-                             run=run, fields={'counter': f'{run}:00'})
+                             run=number, fields={'counter': f'{number}:00'})
 
     project, name, _held, _path = _flash_with_log(tmp_path, many)
     assert fl.LISTED == 3
@@ -600,14 +600,14 @@ def test_the_runs_so_far_are_in_the_order_they_were_started(tmp_path):
         with writer(path) as log:
             model.open_test(log, author='AB', test_kind='Random Vibration',
                             header=HEADER)
-            for run, counter in ((1, None), (2, None), (2, '1:00'),
+            for number, counter in ((1, None), (2, None), (2, '1:00'),
                                  (1, '5:00')):
                 if counter is None:
                     model.append(log, 'run_start', author='AB', test=1,
-                                 axis='Z', run=run)
+                                 axis='Z', run=number)
                 else:
                     model.append(log, 'run_stop', author='AB', test=1,
-                                 axis='Z', run=run,
+                                 axis='Z', run=number,
                                  fields={'counter': counter})
 
     project, name, _held, _path = _flash_with_log(tmp_path, interleaved)
@@ -627,15 +627,15 @@ def _typical_day(path):
         for step, _label in model.BEFORE_LOW_LEVEL:
             model.append(log, 'setup_step', author='AB', test=1, axis='Z',
                          fields={'step': step})
-        for run, ends in ((1, 'run_stop'), (2, 'abort'), (3, 'run_stop')):
+        for number, ends in ((1, 'run_stop'), (2, 'abort'), (3, 'run_stop')):
             model.append(log, 'run_start', author='AB', test=1, axis='Z',
-                         run=run, fields={'counter': '0:00'})
+                         run=number, fields={'counter': '0:00'})
             for level in (-12.0, -6.0, 0.0):
                 model.append(log, 'level_row', author='AB', test=1, axis='Z',
-                             run=run, fields={'level_db': level})
+                             run=number, fields={'level_db': level})
             if ends == 'abort':
                 stop = model.append(log, 'abort', author='AB', test=1,
-                                    axis='Z', run=run,
+                                    axis='Z', run=number,
                                     fields={'stop': 'amplifier trip',
                                             'counter': '3:00',
                                             'called_by': 'AB',
@@ -652,11 +652,11 @@ def _typical_day(path):
                              fields={'path': 'restart',
                                      'refers_to': stop.id})
                 model.append(log, 'restart', author='AB', test=1, axis='Z',
-                             run=run, fields={'resume': False,
+                             run=number, fields={'resume': False,
                                               'cause': 'a fan fault',
                                               'refers_to': stop.id})
             model.append(log, 'run_stop', author='AB', test=1, axis='Z',
-                         run=run, fields={'counter': '10:00'})
+                         run=number, fields={'counter': '10:00'})
         model.append(log, 'anomaly_opened', author='AB', test=1,
                      fields={'fact': 'M1 clipped.', 'owner': 'CD'})
         model.append(log, 'opinion_given', author='AB', test=1,

@@ -12,7 +12,7 @@ from __future__ import annotations
 from PySide6.QtWidgets import QDialog
 
 from visualdynamics import __version__
-from visualdynamics.gui.disclaimer import ACKNOWLEDGMENT, TEXT, Disclaimer
+from visualdynamics.gui.disclaimer import ACKNOWLEDGMENT, HERTZFORGE_URL, TEXT, Disclaimer
 
 
 def test_the_version_says_alpha():
@@ -144,3 +144,20 @@ def test_a_pre_release_sorts_below_its_release():
     assert not newer('0.1.0a1', '0.1.0')
     assert parse_version('malformed') == parse_version('nonsense'), \
         "a letter that is not a stage tag is not one ('a' in 'malformed')"
+
+
+def test_the_notice_says_development_moved_to_hertzforge():
+    assert 'moved to Hertzforge' in TEXT
+    assert f'href="{HERTZFORGE_URL}"' in TEXT
+    assert HERTZFORGE_URL == 'https://hertzforge.com'
+
+
+def test_the_file_menu_opens_hertzforge(window, monkeypatch):
+    from PySide6.QtGui import QDesktopServices
+
+    opened = []
+    monkeypatch.setattr(QDesktopServices, 'openUrl',
+                        lambda url: opened.append(url.toString()) or True)
+    assert window.hertzforge_action.text() == 'Visit &Hertzforge...'
+    window.hertzforge_action.trigger()
+    assert opened == ['https://hertzforge.com']

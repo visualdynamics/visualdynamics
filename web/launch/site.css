@@ -73,6 +73,11 @@ h2::after { content: ""; display: block; width: 2.5rem; height: 2px;
 h3 { font-size: 1.05rem; margin: 2em 0 .4em; }
 .lede { font-size: 1.08em; }
 
+/* ---- development moved to Hertzforge, on every page ---- */
+.moved { max-width: 54rem; margin: 1rem auto 0; padding: .8rem 1.1rem;
+         border: 1px solid var(--accent); border-radius: 10px;
+         background: var(--panel); line-height: 1.5; }
+
 /* ---- downloads ---- */
 /* one row of four — one tile per package, chosen by eye rather than
    wrapped 3+1 (Brandon, 2026-08-31); narrow screens stack in pairs,

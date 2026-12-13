@@ -2222,6 +2222,9 @@ class MainWindow(QMainWindow):
             group.addAction(action)
             self.appearance_actions[choice] = action
         file_menu.addAction('Check for &Updates...', self.check_for_updates)
+        # development moved to Hertzforge (Brandon, 2026-12-13)
+        self.hertzforge_action: QAction = file_menu.addAction(
+            'Visit &Hertzforge...', self.visit_hertzforge)
         # the About role: macOS moves it into the application menu,
         # where a Mac user looks for a version; Windows and Linux keep
         # it here (Brandon, 2026-09-12: no easy way to see the version)
@@ -8859,6 +8862,16 @@ class MainWindow(QMainWindow):
         box.setModal(False)
         box.show()
         self.about_box: QMessageBox | None = box
+
+    def visit_hertzforge(self) -> None:
+        """File → Visit Hertzforge: open hertzforge.com, where
+        development of Visual Dynamics continues, in the browser."""
+        from PySide6.QtCore import QUrl
+        from PySide6.QtGui import QDesktopServices
+
+        from .disclaimer import HERTZFORGE_URL
+
+        QDesktopServices.openUrl(QUrl(HERTZFORGE_URL))
 
     def check_for_updates(self) -> None:
         """File → Check for Updates.

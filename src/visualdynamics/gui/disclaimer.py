@@ -35,12 +35,23 @@ from .preferences import settings
 # first launch of each version, which still puts it in front of anyone
 # running a release they have not acknowledged.
 
+# Brandon, 2026-12-13: Hertzforge has every function Visual Dynamics
+# has, and development moved there. The notice says so, and the first
+# launch of each version shows it, so everyone the updater reaches reads
+# it once.
+
+#: where development continues
+HERTZFORGE_URL = 'https://hertzforge.com'
+
 #: the version whose notice was last acknowledged, in the preference store
 KEY = 'acknowledged_version'
 
 TITLE = 'Visual Dynamics — alpha release'
 
 TEXT = (
+    '<p><b>Active development has moved to Hertzforge</b> '
+    f'(<a href="{HERTZFORGE_URL}">hertzforge.com</a>). Visual Dynamics '
+    'keeps working, but new features and fixes go into Hertzforge.</p>'
     f'<p><b>Visual Dynamics {__version__} is an alpha release.</b></p>'
     '<p>It has been checked against known cases, not yet against a broad '
     'set of tests. Numbers it produces — modal parameters, spectra, '
